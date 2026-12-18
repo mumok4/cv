@@ -9,12 +9,13 @@ header{position:sticky;top:0;z-index:5;background:#f8f8f1;box-shadow:0 0 0 100vm
 .hero{display:grid;grid-template-columns:65% 35%;align-items:center;padding:70px 0}
 .role,small,figcaption{font:15px/1.5 Consolas,monospace}
 .role{font-weight:bold;color:#a53510}
-.role:before{content:'вњі';margin-right:10px;font:22px Arial;vertical-align:middle}
+.role svg{margin-right:10px;vertical-align:middle}
 h1,h2,h3,h4,p,figure,ul{margin:0}
 h1{font-size:clamp(54px,8.2vw,103px);letter-spacing:-.075em;line-height:.95;margin:22px 0}
 figure{grid-area:1/2/5/3;justify-self:end;width:90%;max-width:325px;position:relative}
 figure:before{content:'';position:absolute;inset:-22px -20px 30% 45%;background:radial-gradient(#91a397 1px,transparent 1.5px) 0 0/11px 11px;z-index:-1}
-img{display:block;width:100%;height:auto;clip-path:inset(0 0 0 1% round 50% 50% 6px 6px)}
+.portrait{overflow:hidden;aspect-ratio:1;border-radius:50% 50% 6px 6px}
+.portrait img{display:block;width:104%;height:auto;margin-left:-2%}
 figcaption{text-align:center;margin-top:12px}
 .hero p{max-width:530px;font-size:20px;margin:0 6% 30px 0}
 .actions{font-size:16px;flex-wrap:wrap;gap:18px}
@@ -65,10 +66,10 @@ figure:before{display:none}
 .hero{grid-template-columns:1fr 24%;padding:36px 0;gap:20px 0}
 .role,.hero p{grid-column:1/-1;margin:0;font-size:16px}
 .role{font-size:clamp(11px,3.4vw,15px)}
-.role:before{margin-right:5px;font-size:16px}
+.role svg{width:15px;height:15px;margin-right:5px}
 h1{font-size:11.2vw;margin:0}
 figure{grid-row:2;width:100%}
-img{clip-path:circle(49%)}
+.portrait{border-radius:50%}
 figcaption{display:none}
 .actions{flex-direction:column;align-items:flex-start}
 .stats,section,footer{grid-template-columns:1fr}
