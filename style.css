@@ -3,13 +3,13 @@ body{--ink:#172e28;--accent:#d84819;--line:#cdd2c8;background:#f8f8f1;color:var(
 a{color:inherit;text-decoration:none}
 a:hover,.mail:hover,span,li::marker{color:var(--accent)}
 header,nav,.pdf,.actions{display:flex;align-items:center;gap:28px}
-header{height:88px;justify-content:space-between;border-bottom:1px solid var(--line);font-size:15px;font-weight:bold}
+header{position:sticky;top:0;z-index:5;background:#f8f8f1;box-shadow:0 0 0 100vmax #f8f8f1;clip-path:inset(0 -100vmax);height:88px;justify-content:space-between;border-bottom:1px solid var(--line);font-size:15px;font-weight:bold}
 .logo{font-size:32px;letter-spacing:-2px}
 .pdf,.button{border:1px solid;border-radius:30px;padding:10px 20px;gap:10px;font-weight:bold}
 .hero{display:grid;grid-template-columns:65% 35%;align-items:center;padding:70px 0}
 .role,small,figcaption{font:15px/1.5 Consolas,monospace}
 .role{font-weight:bold;color:#a53510}
-.role:before{content:'✳';margin-right:10px;font:22px Arial;vertical-align:middle}
+.role:before{content:'вњі';margin-right:10px;font:22px Arial;vertical-align:middle}
 h1,h2,h3,h4,p,figure,ul{margin:0}
 h1{font-size:clamp(54px,8.2vw,103px);letter-spacing:-.075em;line-height:.95;margin:22px 0}
 figure{grid-area:1/2/5/3;justify-self:end;width:90%;max-width:325px;position:relative}
@@ -36,6 +36,18 @@ ul{padding-left:20px}
 article+article{border-top:1px solid var(--line);margin-top:34px;padding-top:34px}
 small{color:#a53510}
 footer a{display:block;width:fit-content;margin-top:14px;font-weight:bold;font-size:clamp(17px,3vw,26px)}
+html{scroll-padding-top:88px}
+nav a{padding:7px 0}
+body:has(#experience:target) [href="#experience"],
+body:has(#skills:target) [href="#skills"],
+body:has(#projects:target) [href="#projects"],
+body:has(#contacts:target) [href="#contacts"]{color:#ab3913;text-decoration:underline;text-underline-offset:6px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin-top:14px;list-style:none}
+.tags li{margin:0;padding:6px 14px;background:#e6eee6;color:var(--ink);border:1px solid #d5e2d7;border-radius:22px;font-size:16px}
+section h2:before{content:'';display:block;width:36px;height:4px;background:var(--accent);margin-bottom:14px}
+@media(min-width:741px){
+section h2{position:sticky;top:120px;align-self:start}
+}
 @media(max-width:950px){
 nav{gap:14px}
 .hero{padding:48px 0}
@@ -45,8 +57,11 @@ figure{grid-row:1/4}
 figcaption{font-size:13px}
 }
 @media(max-width:740px){
-header{height:72px}
-nav,figure:before{display:none}
+html{scroll-padding-top:108px}
+.tags li{padding:5px 11px;font-size:15px}
+header{height:108px;flex-wrap:wrap;gap:0;padding:6px 0}
+nav{order:3;width:100%;justify-content:space-between;font-size:14px;gap:4px}
+figure:before{display:none}
 .hero{grid-template-columns:1fr 24%;padding:36px 0;gap:20px 0}
 .role,.hero p{grid-column:1/-1;margin:0;font-size:16px}
 .role{font-size:clamp(11px,3.4vw,15px)}
